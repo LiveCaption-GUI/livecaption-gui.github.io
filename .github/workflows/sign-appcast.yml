@@ -31,9 +31,11 @@ jobs:
           mkdir -p build
           curl -sL -o "build/LiveCaption-GUI-${tag#v}.dmg" "${{ inputs.dmg_url }}"
           cp docs/appcast.xml build/appcast.xml
+          prefix="${{ inputs.dmg_url }}"
+          prefix="${prefix%/*}/"
           /tmp/sparkle-tools/bin/generate_appcast \
             --ed-key-file /tmp/private.key \
-            --download-url-prefix "${{ inputs.dmg_url%/* }}/" \
+            --download-url-prefix "$prefix" \
             build
           rm /tmp/private.key
           cp build/appcast.xml docs/appcast.xml
