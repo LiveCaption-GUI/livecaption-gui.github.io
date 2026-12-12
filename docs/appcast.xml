@@ -1,0 +1,33 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+<item>
+            <title>1.3.2</title>
+            <pubDate>Sat, 12 Dec 2026 09:53:33 +0000</pubDate>
+            <sparkle:version>15</sparkle:version>
+            <sparkle:shortVersionString>1.3.2</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/releases/download/v1.3.2/LiveCaption-GUI-1.3.2.dmg" length="3204190" type="application/octet-stream" sparkle:edSignature="e8dhs5ujMo9NGlBT5EDHG/dtM28LIxH7gQTKDPJD2Z+jhdULPxzQQdm3VjOT0modJvk2As/3J92Qab6ZVSMyBQ=="/>
+        </item>
+<item>
+            <title>1.3.1</title>
+            <pubDate>Fri, 11 Dec 2026 20:46:30 +0000</pubDate>
+            <sparkle:version>14</sparkle:version>
+            <sparkle:shortVersionString>1.3.1</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/releases/download/v1.3.1/LiveCaption-GUI-1.3.1.dmg" length="3204143" type="application/octet-stream" sparkle:edSignature="Vag3why1DuTRvSGDuQR/rEpKAEvR//VmdM/ZegLWYqGIb70sRTFl4+ogNCliXrknz0I4lC5Snyh5LK45IZ40Ag=="/>
+        </item>
+        <title>LiveCaption GUI</title>
+        <item>
+            <title>1.3.0</title>
+            <pubDate>Fri, 11 Dec 2026 20:13:11 +0000</pubDate>
+            <sparkle:version>13</sparkle:version>
+            <sparkle:shortVersionString>1.3.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/releases/download/v1.3.0/LiveCaption-GUI-1.3.0.dmg" length="3200388" type="application/octet-stream" sparkle:edSignature="bcHeDdp1qNNAejMtDDlfKL+W+gKxaKqPZP25LD4nfGoR1mw678IHXBFWZR6R2YhuNzJA3F6BXv6DalRjy2OFAw=="/>
+        </item>
+    </channel>
+</rss>

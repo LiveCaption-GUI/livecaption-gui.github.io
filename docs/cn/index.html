@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LiveCaption GUI — macOS 实时字幕与翻译</title>
+<meta name="description" content="为 six-ddc/livecaption 打造的原生 macOS 图形界面：实时转录与翻译——把任意支持的语言转录成文字，翻译成任何支持的另一种语言，全部本地运行。">
+<link rel="icon" href="/icon.png">
+<style>
+  :root {
+    --bg: #070b16;
+    --surface: #0d1428;
+    --surface-2: #111a33;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e8edf7;
+    --muted: #93a0b8;
+    --green: #3ef08a;
+    --green-dim: rgba(62, 240, 138, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "SF Pro Text", "PingFang SC", "Helvetica Neue", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+  .lang {
+    position: fixed; top: 18px; right: 24px; z-index: 10;
+    font-size: 13px; color: var(--muted);
+  }
+  .lang a { color: var(--green); text-decoration: none; }
+  .lang a:hover { text-decoration: underline; }
+
+  header {
+    padding: 96px 0 72px;
+    background:
+      radial-gradient(ellipse 80% 60% at 70% -10%, rgba(30, 52, 120, 0.55), transparent),
+      radial-gradient(ellipse 50% 40% at 15% 10%, rgba(62, 240, 138, 0.07), transparent);
+  }
+  .hero { display: flex; align-items: center; gap: 48px; flex-wrap: wrap; }
+  .hero img {
+    width: 168px; height: 168px; border-radius: 38px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  h1 { font-size: 40px; letter-spacing: -0.02em; }
+  h1 .accent { color: var(--green); }
+  .tagline { font-size: 19px; color: var(--muted); margin: 14px 0 30px; max-width: 34em; }
+  .tagline b { color: var(--text); font-weight: 600; }
+  .cta { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn {
+    display: inline-block; padding: 11px 24px; border-radius: 12px;
+    font-size: 15px; font-weight: 600; text-decoration: none; transition: 0.15s;
+  }
+  .btn-primary { background: var(--green); color: #04120a; }
+  .btn-primary:hover { filter: brightness(1.1); }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.03); }
+  .btn-ghost:hover { background: rgba(255,255,255,0.08); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 26px; margin-bottom: 32px; letter-spacing: -0.01em; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 24px 24px 20px;
+  }
+  .card .icon { font-size: 24px; }
+  .card h3 { font-size: 16px; margin: 10px 0 6px; }
+  .card p { font-size: 14px; color: var(--muted); }
+
+  ol.steps { list-style: none; counter-reset: step; max-width: 720px; }
+  ol.steps li {
+    counter-increment: step; display: flex; gap: 18px; align-items: flex-start;
+    padding: 16px 0; border-bottom: 1px solid var(--border);
+  }
+  ol.steps li::before {
+    content: counter(step); flex: none;
+    width: 30px; height: 30px; border-radius: 9px;
+    background: var(--green-dim); color: var(--green);
+    display: grid; place-items: center; font-weight: 700; font-size: 14px;
+  }
+  code {
+    font-family: "SF Mono", Menlo, monospace; font-size: 13px;
+    background: var(--surface-2); border: 1px solid var(--border);
+    padding: 2px 7px; border-radius: 6px; color: var(--green);
+  }
+  pre {
+    background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px;
+    padding: 16px 20px; overflow-x: auto; margin: 14px 0;
+  }
+  pre code { background: none; border: none; padding: 0; color: var(--text); font-size: 13px; line-height: 1.8; }
+
+  .note { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  .note a { color: var(--green); text-decoration: none; }
+  .note a:hover { text-decoration: underline; }
+
+  .install-paths {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 18px; margin-bottom: 36px;
+  }
+  .path-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+    padding: 26px 26px 22px;
+  }
+  .path-card.highlight { border-color: rgba(62, 240, 138, 0.35); }
+  .path-head { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .path-head h3 { font-size: 16px; }
+  .badge {
+    font-size: 11px; font-weight: 700; color: #04120a;
+    background: var(--green); border-radius: 6px; padding: 2px 8px;
+  }
+  .path-card p { font-size: 14px; color: var(--muted); margin-bottom: 16px; }
+  .path-card p b { color: var(--text); font-weight: 600; }
+  .path-card .fine { font-size: 12.5px; margin: 14px 0 0; }
+
+  footer {
+    border-top: 1px solid var(--border); padding: 40px 0 56px;
+    font-size: 13px; color: var(--muted);
+  }
+  footer a { color: var(--muted); }
+  @media (max-width: 640px) {
+    header { padding: 64px 0 48px; }
+    h1 { font-size: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang">中文 · <a href="/">English</a></div>
+
+<header>
+  <div class="wrap">
+    <div class="hero">
+      <img src="/icon.png" alt="LiveCaption GUI 图标">
+      <div>
+        <h1>Live<span class="accent">Caption</span> GUI</h1>
+        <p class="tagline">为 <a href="https://github.com/six-ddc/livecaption" style="color: var(--green); text-decoration: none;">livecaption</a> 打造的原生 macOS 图形界面。<b>实时字幕 · 说话人分离 · 任意支持的语言转录成文字，翻译成任何支持的另一种语言</b>，全部在本机运行，无云端、无订阅。</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/releases/latest">下载 DMG</a>
+          <a class="btn btn-ghost" href="https://github.com/LiveCaption-GUI/livecaption-gui.github.io">查看源码</a>
+          <a class="btn btn-ghost" href="https://github.com/six-ddc/livecaption">上游引擎 ↗</a>
+        </div>
+        <p class="note" style="margin-top: 16px; font-size: 13px;">需要 Apple Silicon 与 macOS 14.2+。应用未经过 Apple 公证，首次打开请<b style="color: var(--text);">右键 → 打开</b>。</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>功能</h2>
+    <div class="grid">
+      <div class="card"><div class="icon">🎙️</div><h3>多种音源</h3><p>麦克风、Zoom / Teams / 浏览器的系统音频、双轨分录，音频文件拖进来就能转写。</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>实时流式识别</h3><p>MLX 驱动 Apple GPU，逐词上屏；句末二次识别纠偏，定稿更准确。</p></div>
+      <div class="card"><div class="icon">👥</div><h3>说话人分离</h3><p>Sortformer 流式模型，最多 4 人，说话人编号全程稳定。</p></div>
+      <div class="card"><div class="icon">🌍</div><h3>逐句翻译</h3><p>混元 MT 翻译模型，把实时转录文字翻译成任何支持的目标语言，带上下文的整句翻译与实时预览，可随时开关。</p></div>
+      <div class="card"><div class="icon">🫧</div><h3>悬浮字幕</h3><p>字号、行宽、透明度可调的悬浮窗，会议时钉在屏幕任意位置。</p></div>
+      <div class="card"><div class="icon">🔒</div><h3>本机隐私</h3><p>音频与推理全部在设备上完成，联网仅用于首次下载模型与依赖。</p></div>
+      <div class="card"><div class="icon">📜</div><h3>历史与导出</h3><p>每场转录自动保存，可随时重新导出；一键 Markdown 导出与复制到剪贴板。</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>开始使用</h2>
+
+    <div class="install-paths">
+      <div class="path-card highlight">
+        <div class="path-head"><span class="badge">推荐</span><h3>方式一 · 下载安装包</h3></div>
+        <p>从 Releases 下载 DMG，把 <b>LiveCaption GUI.app</b> 拖入「应用程序」即可。</p>
+        <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/releases/latest">前往下载</a>
+        <p class="fine">应用未经过 Apple 公证，首次打开请<b>右键 → 打开</b>。</p>
+      </div>
+      <div class="path-card">
+        <div class="path-head"><h3>方式二 · 自己编译</h3></div>
+        <p>需要 Apple Silicon Mac 和 macOS 14.2+（<code>uv</code> 会在首次运行时自动安装）：</p>
+        <pre><code>git clone https://github.com/LiveCaption-GUI/livecaption-gui.github.io.git
+cd livecaption-gui.github.io
+./build.sh    # 生成 build/LiveCaption GUI.app
+# 或 ./make_dmg.sh 直接打出 DMG 安装包</code></pre>
+      </div>
+    </div>
+
+    <ol class="steps">
+      <li><div><b>首次转录</b><br>打开 App 点「开始转录」。首次启动会自动下载运行环境与模型（默认配置约 2 GB），<code>uv</code> 会自动安装，并自动选择最快的模型下载源。</div></li>
+      <li><div><b>系统音频（可选）</b><br>要转录 Zoom、Teams 或网页声音，在设置里选「系统音频」，并在「系统设置 → 隐私与安全性 → 屏幕与系统录制 → 仅系统音频录制」中授权。</div></li>
+    </ol>
+    <p class="note">完整说明见 <a href="https://github.com/LiveCaption-GUI/livecaption-gui.github.io/blob/main/README.cn.md">仓库 README</a>。</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>打赏</h2>
+    <p style="color: var(--muted); max-width: 46em;">
+      如果 LiveCaption GUI 对你有帮助，欢迎请作者喝杯咖啡。
+    </p>
+    <div style="display: flex; gap: 32px; flex-wrap: wrap; margin-top: 20px;">
+      <figure style="margin: 0; text-align: center;">
+        <img src="/donate/paypal.png" alt="PayPal" width="200" style="border-radius: 12px; border: 1px solid var(--border);">
+        <figcaption style="color: var(--muted); font-size: 14px; margin-top: 8px;">PayPal</figcaption>
+      </figure>
+      <figure style="margin: 0; text-align: center;">
+        <img src="/donate/wechat.png" alt="微信支付" width="200" style="border-radius: 12px; border: 1px solid var(--border);">
+        <figcaption style="color: var(--muted); font-size: 14px; margin-top: 8px;">微信支付</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>致谢</h2>
+    <p style="color: var(--muted); max-width: 46em;">
+      本项目是 <a href="https://github.com/six-ddc/livecaption" style="color: var(--green); text-decoration: none;">six-ddc/livecaption</a> 的非官方图形界面，仓库不包含引擎代码，首次使用时按上游仓库条款在本地获取。识别与翻译模型（NVIDIA Nemotron、Qwen3-ASR、腾讯混元 Hy-MT2、Silero VAD）由引擎从 Hugging Face 下载，遵循各自发布页面的许可条款。本仓库代码以 MIT 许可证发布。
+    </p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    LiveCaption GUI · MIT License · <a href="https://github.com/LiveCaption-GUI/livecaption-gui.github.io">GitHub</a>
+  </div>
+</footer>
+
+</body>
+</html>
