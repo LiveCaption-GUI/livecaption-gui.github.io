@@ -1,6 +1,10 @@
-# livecaption-gui.github.io
+# LiveCaption
 
-官网源文件（GitHub Pages，发布自 main 分支 /docs 目录）。
+[简体中文](docs/cn/index.html) | English
 
-- 下载：https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest
-- 网站内容在 docs/ 目录，修改后直接推送到 main 即自动发布
+Local real-time speech transcription and translation for macOS. Fully offline — your audio never leaves your machine.
+
+- Website: https://livecaption-gui.github.io/
+- Download: https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest
+
+This repository hosts the website content (published from the `docs/` folder via GitHub Pages).
