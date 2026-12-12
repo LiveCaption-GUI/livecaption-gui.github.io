@@ -1,0 +1,44 @@
+name: Sign Sparkle appcast
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag (e.g. v1.3.3)"
+        required: true
+      dmg_url:
+        description: "Public DMG download URL"
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  sign:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate signed appcast entry
+        env:
+          SPARKLE_ED_KEY: ${{ secrets.SPARKLE_ED_KEY }}
+        run: |
+          set -e
+          tag="${{ inputs.tag }}"
+          curl -sL -o /tmp/sparkle-tools.tar.xz \
+            "https://github.com/sparkle-project/Sparkle/releases/download/2.10.1/Sparkle-2.10.1.tar.xz"
+          mkdir -p /tmp/sparkle-tools && tar xf /tmp/sparkle-tools.tar.xz -C /tmp/sparkle-tools
+          echo "$SPARKLE_ED_KEY" | base64 -d > /tmp/private.key
+          mkdir -p build
+          curl -sL -o "build/LiveCaption-GUI-${tag#v}.dmg" "${{ inputs.dmg_url }}"
+          cp docs/appcast.xml build/appcast.xml
+          /tmp/sparkle-tools/bin/generate_appcast \
+            --ed-key-file /tmp/private.key \
+            --download-url-prefix "${{ inputs.dmg_url%/* }}/" \
+            build
+          rm /tmp/private.key
+          cp build/appcast.xml docs/appcast.xml
+          git config user.name "HansRen1024"
+          git config user.email "HansRen1024@users.noreply.github.com"
+          git add docs/appcast.xml
+          git commit -m "Sparkle appcast for ${tag}"
+          git push
