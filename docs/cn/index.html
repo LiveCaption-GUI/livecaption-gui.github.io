@@ -168,7 +168,7 @@
 
     <div class="install-paths">
       <div class="path-card highlight">
-        <div class="path-head"><span class="badge">macOS</span><h3>Apple Silicon（M1–M4）</h3></div>
+        <div class="path-head"><span class="badge">macOS</span><h3>Apple Silicon</h3></div>
         <p>下载 DMG，把 <b>LiveCaption GUI.app</b> 拖入「应用程序」即可。MLX 驱动 Apple GPU 硬件加速。</p>
         <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest/download/LiveCaption-macOS.dmg">Mac 版下载</a>
         <p class="fine">需要 macOS 14.2+。若 macOS 拦截，请打开<b>「系统设置 → 隐私与安全性」</b>，点击<b>「仍要打开」</b>并输入密码确认。</p>
@@ -202,5 +202,32 @@
   </div>
 </footer>
 
+
+<script>
+// 悬停/触按预取站内链接（fetch 进 HTTP 缓存，Safari/Chrome 通用）：
+// 点击时目标页多半已缓存，语言切换/返回主页近乎秒开
+(() => {
+  const done = new Set();
+  const prefetch = url => {
+    if (done.has(url)) return;
+    done.add(url);
+    fetch(url, { priority: 'low' }).catch(() => {});
+  };
+  const sameOrigin = url => { try { return new URL(url, location).origin === location.origin; } catch { return false; } };
+  for (const type of ['mouseover', 'touchstart']) {
+    document.addEventListener(type, e => {
+      const a = e.target.closest('a[href]');
+      if (a && sameOrigin(a.href)) prefetch(a.href);
+    }, { passive: true });
+  }
+  // 页面静置后预取最可能的下一站：语言切换链接 + 返回主页按钮
+  const warm = () => {
+    for (const a of document.querySelectorAll('.lang a[href], .cta-row a[href="/"], .cta-row a[href="/cn/"]')) {
+      if (sameOrigin(a.href)) prefetch(a.href);
+    }
+  };
+  'requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500);
+})();
+</script>
 </body>
 </html>

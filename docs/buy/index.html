@@ -154,5 +154,32 @@
   LiveCaption — real-time captions and translation for macOS / Windows. All on-device.
 </footer>
 </div>
+
+<script>
+// 悬停/触按预取站内链接（fetch 进 HTTP 缓存，Safari/Chrome 通用）：
+// 点击时目标页多半已缓存，语言切换/返回主页近乎秒开
+(() => {
+  const done = new Set();
+  const prefetch = url => {
+    if (done.has(url)) return;
+    done.add(url);
+    fetch(url, { priority: 'low' }).catch(() => {});
+  };
+  const sameOrigin = url => { try { return new URL(url, location).origin === location.origin; } catch { return false; } };
+  for (const type of ['mouseover', 'touchstart']) {
+    document.addEventListener(type, e => {
+      const a = e.target.closest('a[href]');
+      if (a && sameOrigin(a.href)) prefetch(a.href);
+    }, { passive: true });
+  }
+  // 页面静置后预取最可能的下一站：语言切换链接 + 返回主页按钮
+  const warm = () => {
+    for (const a of document.querySelectorAll('.lang a[href], .cta-row a[href="/"], .cta-row a[href="/cn/"]')) {
+      if (sameOrigin(a.href)) prefetch(a.href);
+    }
+  };
+  'requestIdleCallback' in window ? requestIdleCallback(warm, { timeout: 4000 }) : setTimeout(warm, 2500);
+})();
+</script>
 </body>
 </html>
