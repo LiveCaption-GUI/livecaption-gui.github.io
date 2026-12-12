@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>LiveCaption GUI — macOS 实时字幕与翻译</title>
-<meta name="description" content="macOS 实时语音转录与翻译：把任意支持的语言转录成文字，翻译成任何支持的另一种语言，全部本地运行。">
+<meta name="description" content="macOS（Apple Silicon）与 Windows 实时语音转录与翻译：把任意支持的语言转录成文字，翻译成任何支持的另一种语言，全部本地运行。">
 <link rel="icon" href="/icon.png">
 <style>
   :root {
@@ -135,11 +135,11 @@
       <img src="/icon.png" alt="LiveCaption GUI 图标">
       <div>
         <h1>Live<span class="accent">Caption</span> GUI</h1>
-        <p class="tagline"><b>实时字幕 · 说话人分离 · 任意支持的语言转录成文字，翻译成任何支持的另一种语言</b>，全部在本机运行，无云端、无订阅。</p>
+        <p class="tagline"><b>实时字幕 · 说话人分离 · 任意支持的语言转录成文字，翻译成任何支持的另一种语言</b>，Mac 和 Windows 双平台，全部在本机运行，无云端、无订阅。</p>
         <div class="cta">
-          <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest">下载 DMG</a>
+          <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest">下载安装包</a>
         </div>
-        <p class="note" style="margin-top: 16px; font-size: 13px;">需要 Apple Silicon 与 macOS 14.2+。应用未经过 Apple 公证，首次打开请<b style="color: var(--text);">右键 → 打开</b>。</p>
+        <p class="note" style="margin-top: 16px; font-size: 13px;">支持 <b>macOS（Apple Silicon）</b>与 <b>Windows 10/11</b>。Mac 版未经过 Apple 公证，首次打开请<b style="color: var(--text);">右键 → 打开</b>。</p>
       </div>
     </div>
   </div>
@@ -150,7 +150,7 @@
     <h2>功能</h2>
     <div class="grid">
       <div class="card"><div class="icon">🎙️</div><h3>多种音源</h3><p>麦克风、Zoom / Teams / 浏览器的系统音频、双轨分录，音频文件拖进来就能转写。</p></div>
-      <div class="card"><div class="icon">⚡</div><h3>实时流式识别</h3><p>MLX 驱动 Apple GPU，逐词上屏；句末二次识别纠偏，定稿更准确。</p></div>
+      <div class="card"><div class="icon">⚡</div><h3>实时流式识别</h3><p>全平台硬件加速：Mac 上 MLX 驱动 Apple GPU；Windows 上支持 NVIDIA 显卡（CUDA）加速，无显卡时自动使用 CPU。句末二次识别纠偏，定稿更准确。</p></div>
       <div class="card"><div class="icon">👥</div><h3>说话人分离</h3><p>Sortformer 流式模型，最多 4 人，说话人编号全程稳定。</p></div>
       <div class="card"><div class="icon">🌍</div><h3>逐句翻译</h3><p>混元 MT 翻译模型，把实时转录文字翻译成任何支持的目标语言，带上下文的整句翻译与实时预览，可随时开关。</p></div>
       <div class="card"><div class="icon">🫧</div><h3>悬浮字幕</h3><p>字号、行宽、透明度可调的悬浮窗，会议时钉在屏幕任意位置。</p></div>
@@ -166,16 +166,20 @@
 
     <div class="install-paths">
       <div class="path-card highlight">
-        <div class="path-head"><span class="badge">推荐</span><h3>方式一 · 下载安装包</h3></div>
-        <p>从 Releases 下载 DMG，把 <b>LiveCaption GUI.app</b> 拖入「应用程序」即可。</p>
+        <div class="path-head"><span class="badge">macOS</span><h3>Apple Silicon（M1–M4）</h3></div>
+        <p>从 Releases 下载 DMG，把 <b>LiveCaption GUI.app</b> 拖入「应用程序」即可。MLX 驱动 Apple GPU 硬件加速。</p>
         <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest">前往下载</a>
-        <p class="fine">应用未经过 Apple 公证，首次打开请<b>右键 → 打开</b>。</p>
+        <p class="fine">需要 macOS 14.2+。未经过 Apple 公证，首次打开请<b>右键 → 打开</b>。</p>
+      </div>
+      <div class="path-card">
+        <div class="path-head"><span class="badge">Windows</span><h3>Windows 10 / 11</h3></div>
+        <p>下载 zip 解压到任意目录，双击 <b>LiveCaptionWin.exe</b> 即可使用。支持 NVIDIA 显卡（CUDA）加速转录与翻译，无显卡时自动使用 CPU 模式。</p>
       </div>
     </div>
 
     <ol class="steps">
-      <li><div><b>首次转录</b><br>打开 App 点「开始转录」。首次启动会自动下载运行环境与模型（默认配置约 2 GB），<code>uv</code> 会自动安装，并自动选择最快的模型下载源。</div></li>
-      <li><div><b>系统音频（可选）</b><br>要转录 Zoom、Teams 或网页声音，在设置里选「系统音频」，并在「系统设置 → 隐私与安全性 → 屏幕与系统录制 → 仅系统音频录制」中授权。</div></li>
+      <li><div><b>首次转录</b><br>打开 App 点「开始转录」。首次启动会自动下载运行环境与模型（默认配置约 2 GB），并自动选择最快的下载源。</div></li>
+      <li><div><b>macOS 系统音频（可选）</b><br>要转录 Zoom、Teams 或网页声音，在设置里选「系统音频」，并在「系统设置 → 隐私与安全性 → 屏幕与系统录制 → 仅系统音频录制」中授权。Windows 版在设置里直接开启「系统音频」即可。</div></li>
     </ol>
   </div>
 </section>
