@@ -119,6 +119,24 @@
     font-size: 13px; color: var(--muted);
   }
   footer a { color: var(--muted); }
+
+  .price-card {
+    background: var(--surface); border: 1px solid rgba(62, 240, 138, 0.35);
+    border-radius: 16px; padding: 30px 30px 26px; text-align: center;
+  }
+  .price-card .big { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
+  .price-card .sub { color: var(--muted); font-size: 14px; margin: 6px 0 20px; }
+  .beta-pill {
+    display: inline-block; font-size: 13px; font-weight: 600;
+    color: var(--green); background: var(--green-dim);
+    border: 1px solid rgba(62, 240, 138, 0.35); border-radius: 999px;
+    padding: 5px 16px; margin-bottom: 18px;
+  }
+  .price-card p.free { font-size: 15px; max-width: 30em; margin: 0 auto; }
+  .price-card p.free b { color: var(--text); }
+  .faq-item { border-bottom: 1px solid var(--border); padding: 18px 0; }
+  .faq-item b { display: block; margin-bottom: 6px; }
+  .faq-item p { color: var(--muted); font-size: 14px; }
   @media (max-width: 640px) {
     header { padding: 64px 0 48px; }
     h1 { font-size: 30px; }
@@ -139,7 +157,7 @@
         <div class="cta">
           <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest/download/LiveCaption-macOS.dmg">Download for Mac</a>
           <a class="btn btn-primary" href="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/latest/download/LiveCaption-GUI-Win-x64.zip">Download for Windows</a>
-          <a class="btn btn-ghost" href="/buy/">Buy a License</a>
+          <a class="btn btn-ghost" href="#buy">Buy a License</a>
         </div>
         <p class="note" style="margin-top: 16px; font-size: 13px;">Available for <b>macOS (Apple Silicon)</b> and <b>Windows 10/11</b>. If macOS blocks the Mac app on first launch, go to <b style="color: var(--text);">System Settings → Privacy &amp; Security → Open Anyway</b> and enter your password.</p>
       </div>
@@ -185,6 +203,43 @@
       <li><div><b>First transcription</b><br>Open the app and click "Start Transcription". The runtime and models (about 2 GB for the default setup) download automatically on first launch, always from the fastest available source.</div></li>
       <li><div><b>System audio on macOS (optional)</b><br>To transcribe Zoom, Teams, or browser playback, keep "System Audio" selected and grant access under System Settings → Privacy & Security → Screen & System Recording → "Audio Recording Only". On Windows, just enable "System Audio" in settings.</div></li>
     </ol>
+  </div>
+</section>
+
+<section id="buy">
+  <div class="wrap">
+    <h2>Buy a License</h2>
+    <div class="price-card">
+      <span class="beta-pill">Free during beta</span>
+      <div class="big">—</div>
+      <p class="sub">Pricing will be announced when the beta ends.</p>
+      <p class="free"><b>Translation is free for everyone during the beta.</b> No license needed — just download and use it. When paid licensing begins, this section will list the channels and pricing.</p>
+    </div>
+
+    <h2 style="margin-top: 36px;">How it will work</h2>
+    <ol class="steps">
+      <li><div><b>Purchase</b><span>Buy a license code from a channel listed here.</span></div></li>
+      <li><div><b>Receive your code</b><span>The code arrives in your order receipt / email.</span></div></li>
+      <li><div><b>Activate in the app</b><span>Settings → Translation → enter the code. One code works on <b>2 devices</b> (any mix of macOS and Windows).</span></div></li>
+    </ol>
+
+    <h2 style="margin-top: 36px;">FAQ</h2>
+    <div class="faq-item">
+      <b>What is free, and what needs a license?</b>
+      <p>Speech recognition (transcription) is free, including speaker diarization and the floating caption window. Translation (real-time sentence translation into another language) requires a license once the beta ends.</p>
+    </div>
+    <div class="faq-item">
+      <b>Do I need to stay online?</b>
+      <p>Only for activation. After that the app verifies offline — your license is stored locally.</p>
+    </div>
+    <div class="faq-item">
+      <b>Can I move my license to a new device?</b>
+      <p>Each code covers 2 devices.</p>
+    </div>
+    <div class="faq-item">
+      <b>Is my audio sent anywhere?</b>
+      <p>No. Audio and AI inference run entirely on your device. The only network calls are model downloads (first launch) and the one-time license activation.</p>
+    </div>
   </div>
 </section>
 
