@@ -2,6 +2,15 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <item>
+            <title>1.4.8</title>
+            <pubDate>Sun, 13 Dec 2026 07:38:03 +0000</pubDate>
+            <sparkle:version>19</sparkle:version>
+            <sparkle:shortVersionString>1.4.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.4.8/LiveCaption-GUI-1.4.8.dmg" length="2920288" type="application/octet-stream" sparkle:edSignature="n/awpZJLnYQcyAw3ijBpRkTMwgpEBtwNk96mRo/U19rCt2oegsfm9qIQsDUrG/2opgd4XICchxXDrO8SjZPaAw=="/>
+        </item>
+        <item>
             <title>1.4.7</title>
             <pubDate>Sun, 13 Dec 2026 07:04:26 +0000</pubDate>
             <sparkle:version>18</sparkle:version>
@@ -18,15 +27,6 @@
             <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.4.0/LiveCaption-GUI-1.4.0.dmg" length="3231165" type="application/octet-stream" sparkle:edSignature="6BJq5Htd0VeQ7oV4fchjWb86+GUrKUi8kFsqIQQqKO1aWrtJOLVNIYrnWOdqSyOv7of1hMTuLMbaf3pyACq2DA=="/>
-        </item>
-        <item>
-            <title>1.3.3</title>
-            <pubDate>Sat, 12 Dec 2026 16:13:54 +0000</pubDate>
-            <sparkle:version>16</sparkle:version>
-            <sparkle:shortVersionString>1.3.3</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.3.3/LiveCaption-GUI-1.3.3.dmg" length="3222041" type="application/octet-stream" sparkle:edSignature="7KfPxSdPTU84zbVfMzNZD87w75PusrE5Iz3qsIY/YWae/+jOFd9TAo2ilBIei4REWBGAM5py0zzdYEmPFZH5Aw=="/>
         </item>
         <title>LiveCaption GUI</title>
     </channel>
