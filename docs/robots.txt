@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://livecaption-gui.github.io/sitemap.xml
