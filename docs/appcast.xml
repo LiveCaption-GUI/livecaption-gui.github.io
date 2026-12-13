@@ -8,7 +8,7 @@
             <sparkle:shortVersionString>1.5.2</sparkle:shortVersionString>
             <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.5.2/LiveCaption-GUI-1.5.2.dmg" length="3280658" type="application/octet-stream" sparkle:edSignature="q4gUvmjqmbAXdXEnQ+NMHNy+SlkqTfVxBotcbO/F5k7a1EYbYzdeHggvArUbQPXqOzVLbquzAb78eL8AK6hXCA=="/>
+            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.5.2/LiveCaption-GUI-1.5.2.dmg" length="3280645" type="application/octet-stream" sparkle:edSignature="207IySoifmuqI8knSEkD1ygLa/eS1q7cBqekGNZ2Eod65uABGUNBUWHtGvGTRCv10oVzgO3rv9B0umE3OL5rBg=="/>
         </item>
         <item>
             <title>1.5.1</title>
