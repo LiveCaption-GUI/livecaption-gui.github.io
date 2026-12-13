@@ -43,4 +43,6 @@ jobs:
           git config user.email "HansRen1024@users.noreply.github.com"
           git add docs/appcast.xml
           git commit -m "Sparkle appcast for ${tag}"
+          # 官网其他提交（人工改页面等）可能先落：rebase 防推送被拒
+          git pull --rebase origin main
           git push
