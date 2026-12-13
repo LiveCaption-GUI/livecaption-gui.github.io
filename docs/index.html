@@ -8,11 +8,12 @@
 <link rel="canonical" href="https://livecaption-gui.github.io/">
 <link rel="alternate" hreflang="en" href="https://livecaption-gui.github.io/">
 <link rel="alternate" hreflang="zh-CN" href="https://livecaption-gui.github.io/cn/">
+<link rel="alternate" hreflang="x-default" href="https://livecaption-gui.github.io/">
 <link rel="icon" href="/icon.png">
 <!-- 分享到社交平台时的预览卡片（微信/Telegram/Slack/X 等） -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="LiveCaption GUI">
-<meta property="og:title" content="LiveCaption GUI — Real-time Captions & Translation">
+<meta property="og:title" content="LiveCaption GUI — Real-time Captions & Translation for macOS & Windows">
 <meta property="og:description" content="Real-time speech transcription and translation for macOS & Windows. All on-device.">
 <meta property="og:url" content="https://livecaption-gui.github.io/">
 <meta property="og:image" content="https://livecaption-gui.github.io/icon.png">
@@ -279,9 +280,9 @@
       if (a && sameOrigin(a.href)) prefetch(a.href);
     }, { passive: true });
   }
-  // 页面静置后预取最可能的下一站：语言切换链接 + 返回主页按钮
+  // 页面静置后预取最可能的下一站：语言切换链接
   const warm = () => {
-    for (const a of document.querySelectorAll('.lang a[href], .cta-row a[href="/"], .cta-row a[href="/cn/"]')) {
+    for (const a of document.querySelectorAll('.lang a[href]')) {
       if (sameOrigin(a.href)) prefetch(a.href);
     }
   };
