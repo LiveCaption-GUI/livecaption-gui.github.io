@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>LiveCaption GUI — macOS 实时字幕与翻译</title>
+<title>LiveCaption GUI — macOS / Windows 实时字幕与翻译</title>
 <meta name="description" content="macOS（Apple Silicon）与 Windows 实时语音转录与翻译：把任意支持的语言转录成文字，翻译成任何支持的另一种语言，全部本地运行。">
 <link rel="icon" href="/icon.png">
 <style>
@@ -171,8 +171,8 @@
     <div class="grid">
       <div class="card"><div class="icon">🎙️</div><h3>多种音源</h3><p>麦克风、Zoom / Teams / 浏览器的系统音频、双轨分录，音频文件拖进来就能转写。</p></div>
       <div class="card"><div class="icon">⚡</div><h3>实时流式识别</h3><p>全平台硬件加速：Mac 上 MLX 驱动 Apple GPU；Windows 上支持 NVIDIA 显卡（CUDA）加速，无显卡时自动使用 CPU。句末二次识别纠偏，定稿更准确。</p></div>
-      <div class="card"><div class="icon">👥</div><h3>说话人分离</h3><p>Sortformer 流式模型，最多 4 人，说话人编号全程稳定。</p></div>
-      <div class="card"><div class="icon">🌍</div><h3>逐句翻译</h3><p>混元 MT 翻译模型，把实时转录文字翻译成任何支持的目标语言，带上下文的整句翻译与实时预览，可随时开关。</p></div>
+      <div class="card"><div class="icon">👥</div><h3>说话人分离</h3><p>Mac 上最多 4 人（Sortformer 流式模型），说话人编号全程稳定；Windows 上为声纹聚类，人数无固定上限。</p></div>
+      <div class="card"><div class="icon">🌍</div><h3>逐句翻译</h3><p>把实时转录文字翻译成任何支持的目标语言（Mac 用混元 MT，Windows 用 M2M100），带上下文的整句翻译与实时预览，可随时开关。</p></div>
       <div class="card"><div class="icon">🫧</div><h3>悬浮字幕</h3><p>字号、行宽、透明度可调的悬浮窗，会议时钉在屏幕任意位置。</p></div>
       <div class="card"><div class="icon">🔒</div><h3>本机隐私</h3><p>音频与推理全部在设备上完成，联网仅用于首次下载模型与依赖。</p></div>
       <div class="card"><div class="icon">📜</div><h3>历史与导出</h3><p>每场转录自动保存，可随时重新导出；一键 Markdown 导出与复制到剪贴板。</p></div>
