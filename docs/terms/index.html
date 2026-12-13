@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service & EULA — LiveCaption GUI</title>
+<meta name="description" content="End User License Agreement and terms of service for LiveCaption GUI.">
+<link rel="icon" href="/icon.png">
+<style>
+  :root {
+    --bg: #070b16;
+    --surface: #0d1428;
+    --surface-2: #111a33;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #e8edf7;
+    --muted: #93a0b8;
+    --green: #3ef08a;
+    --green-dim: rgba(62, 240, 138, 0.12);
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, "SF Pro Text", "Helvetica Neue", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; padding: 0 24px; }
+  .lang { position: fixed; top: 18px; right: 24px; z-index: 10; font-size: 13px; color: var(--muted); }
+  .lang a { color: var(--green); text-decoration: none; }
+  .lang a:hover { text-decoration: underline; }
+  header { padding: 88px 0 40px;
+    background: radial-gradient(ellipse 80% 60% at 70% -10%, rgba(30, 52, 120, 0.55), transparent); }
+  h1 { font-size: 34px; letter-spacing: -0.02em; }
+  .updated { color: var(--muted); font-size: 13px; margin-top: 10px; }
+  section { padding: 30px 0; border-top: 1px solid var(--border); }
+  section:first-of-type { border-top: none; }
+  h2 { font-size: 19px; margin-bottom: 14px; }
+  p, li { color: var(--muted); font-size: 14.5px; }
+  p b, li b { color: var(--text); }
+  p { margin-bottom: 10px; }
+  ul { padding-left: 20px; }
+  .refund {
+    background: var(--surface); border: 1px solid rgba(62, 240, 138, 0.35);
+    border-radius: 12px; padding: 16px 20px; margin: 6px 0 10px;
+  }
+  .refund b { color: var(--green); }
+  footer { border-top: 1px solid var(--border); padding: 40px 0 56px; font-size: 13px; color: var(--muted); }
+  footer a { color: var(--green); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="lang"><a href="/cn/terms/">简体中文</a></div>
+
+<div class="wrap">
+<header>
+  <h1>Terms of Service &amp; EULA</h1>
+  <p class="updated">Last updated: December 13, 2026</p>
+</header>
+
+<section>
+  <h2>1. Agreement</h2>
+  <p>This End User License Agreement ("Agreement") is between you and LiveCaption GUI ("we", "us") and governs your use of the LiveCaption GUI software for macOS and Windows (the "Software"). By downloading, installing, or using the Software, you accept this Agreement. If you do not accept it, do not use the Software.</p>
+</section>
+
+<section>
+  <h2>2. License Grant</h2>
+  <p>The Software is licensed to you, not sold. Subject to this Agreement:</p>
+  <ul>
+    <li><b>Speech recognition</b> (transcription), speaker diarization and floating captions may be used free of charge.</li>
+    <li><b>Translation</b> requires a valid license code. One code may be activated on up to <b>two (2)</b> devices, on any combination of macOS and Windows.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. License Codes &amp; Refund Policy</h2>
+  <div class="refund"><b>License codes are electronic goods delivered instantly. Once a code has been issued, the sale is final — no refunds.</b> Please make sure you understand what you are purchasing before you order.</div>
+  <p>If you changed devices and your activation quota (2 devices) is used up, contact us for a free reset instead of a refund. Purchase channels and pricing are listed on the <a style="color: var(--green)" href="/#buy">website</a>.</p>
+</section>
+
+<section>
+  <h2>4. Restrictions</h2>
+  <p>You may not: redistribute, sublicense, rent, or resell the Software or license codes; bypass or circumvent the activation mechanism; reverse engineer or create derivative works of the Software, except as permitted by applicable law.</p>
+</section>
+
+<section>
+  <h2>5. Privacy</h2>
+  <p>All audio processing and AI inference run entirely on your device. We do not collect telemetry. The network is used only to download models (first launch) and to verify license activation.</p>
+</section>
+
+<section>
+  <h2>6. Third-Party Components</h2>
+  <p>The Software uses third-party models and components (e.g. NVIDIA Nemotron, Qwen3-ASR, Hunyuan MT, Whisper, Opus-MT, M2M100, Silero VAD), which remain subject to their respective license terms.</p>
+</section>
+
+<section>
+  <h2>7. Disclaimer of Warranty</h2>
+  <p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.</p>
+</section>
+
+<section>
+  <h2>8. Limitation of Liability</h2>
+  <p>TO THE MAXIMUM EXTENT PERMITTED BY LAW, IN NO EVENT SHALL WE BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL OR CONSEQUENTIAL DAMAGES, OR ANY LOSS OF PROFITS, DATA OR USE, ARISING OUT OF OR IN CONNECTION WITH THE SOFTWARE.</p>
+</section>
+
+<section>
+  <h2>9. Changes &amp; Contact</h2>
+  <p>We may update this Agreement from time to time; the current version is published on this page. If you have questions about this Agreement, or need a device-quota reset, reach us via the <a style="color: var(--green)" href="https://github.com/LiveCaption-GUI">GitHub organization</a>.</p>
+</section>
+
+<footer>
+  <div class="wrap" style="padding: 0;">
+    LiveCaption GUI · © 2026 · <a href="/">Website</a> · <a href="/terms/">Terms</a>
+  </div>
+</footer>
+</div>
+</body>
+</html>
