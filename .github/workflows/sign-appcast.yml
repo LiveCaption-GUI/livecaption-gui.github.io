@@ -60,16 +60,20 @@ jobs:
           data = Path(dmg_path).read_bytes()
           sig = base64.b64encode(sk.sign(data).signature).decode()
 
-          item = f"""        <item>
-            <title>{version}</title>
-            <pubDate>{email.utils.formatdate(usegmt=False)}</pubDate>
-            <sparkle:version>{build}</sparkle:version>
-            <sparkle:shortVersionString>{version}</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://livecaption-gui.app/dl/LiveCaption-GUI-{version}.dmg" length="{len(data)}" type="application/octet-stream" sparkle:edSignature="{sig}"/>
-        </item>
-"""
+          # 注意：本文件是 YAML block scalar，python 里任何物理行都不能少于
+          # 10 空格缩进（会提前终止 run 块），故 item 用单行 join 构造
+          item_lines = [
+              "        <item>",
+              f"            <title>{version}</title>",
+              f"            <pubDate>{email.utils.formatdate(usegmt=False)}</pubDate>",
+              f"            <sparkle:version>{build}</sparkle:version>",
+              f"            <sparkle:shortVersionString>{version}</sparkle:shortVersionString>",
+              f"            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>",
+              f"            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>",
+              f'            <enclosure url="https://livecaption-gui.app/dl/LiveCaption-GUI-{version}.dmg" length="{len(data)}" type="application/octet-stream" sparkle:edSignature="{sig}"/>',
+              "        </item>",
+          ]
+          item = "\n".join(item_lines) + "\n"
           path = Path("docs/appcast.xml")
           xml = path.read_text()
           # 新条目插到 channel 开头；重签同一版本时先移除旧条目（幂等）
