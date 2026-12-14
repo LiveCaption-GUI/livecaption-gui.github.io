@@ -52,15 +52,28 @@ jobs:
 
           # Sparkle 私钥文件 = base64(64 字节) = seed(32) || 公钥(32)；
           # 推导公钥必须与 app 内置公钥一致，否则拒绝签名
-          key = base64.b64decode(os.environ["SPARKLE_ED_KEY"])
-          # Sparkle 私钥文件的字节布局随版本而异（裸 seed||pub / DER 包装…），
-          # 不猜格式：滑动窗口找能推导出 SUPublicEDKey 的 32 字节 seed
+          # Sparkle generate_keys -x 导出的是「32 字节 seed 的 base64 文本」，
+          # 而 secret 可能还多包了一层编码；逐层解码 + 滑动窗口找 seed
+          material = base64.b64decode(os.environ["SPARKLE_ED_KEY"])
           pub = base64.b64decode(pub_b64)
           sk = None
-          for i in range(len(key) - 31):
-              cand = nacl.signing.SigningKey(key[i:i + 32])
-              if cand.verify_key.encode() == pub:
-                  sk = cand
+          for layer in range(3):
+              padded = material + b"=" * (-len(material) % 4)
+              try:
+                  decoded = base64.b64decode(padded)
+              except Exception:
+                  break
+              for i in range(len(decoded) - 31):
+                  cand = nacl.signing.SigningKey(decoded[i:i + 32])
+                  if cand.verify_key.encode() == pub:
+                      sk = cand
+                      break
+              if sk is not None:
+                  break
+              if all(32 <= b < 127 for b in material):  # 还是 base64 文本，继续剥层
+                  material = material[:len(material) // 4 * 4]
+                  material = base64.b64decode(material)
+              else:
                   break
           assert sk is not None, "私钥材料中找不到与 SUPublicEDKey 匹配的 ed25519 seed"
 
