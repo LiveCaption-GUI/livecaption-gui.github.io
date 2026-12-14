@@ -31,17 +31,21 @@ jobs:
           mkdir -p build
           curl -sL -o "build/LiveCaption-GUI-${tag#v}.dmg" "${{ inputs.dmg_url }}"
           cp docs/appcast.xml build/appcast.xml
-          prefix="${{ inputs.dmg_url }}"
-          prefix="${prefix%/*}/"
+          # enclosure 指向本站：国内访问 github.com 不稳定，而本站经 Cloudflare
+          # 已实测可达；文件名带版本号避免 CDN 缓存旧版；签名只校验文件内容，
+          # 与下载宿主无关
           /tmp/sparkle-tools/bin/generate_appcast \
             --ed-key-file /tmp/private.key \
-            --download-url-prefix "$prefix" \
+            --download-url-prefix "https://livecaption-gui.app/dl/" \
             build
           rm /tmp/private.key
           cp build/appcast.xml docs/appcast.xml
+          # DMG 落到本站供 Sparkle 下载（约 3MB/版，仓库可承受）
+          mkdir -p docs/dl
+          cp "build/LiveCaption-GUI-${tag#v}.dmg" docs/dl/
           git config user.name "HansRen1024"
           git config user.email "HansRen1024@users.noreply.github.com"
-          git add docs/appcast.xml
+          git add docs/appcast.xml docs/dl
           git commit -m "Sparkle appcast for ${tag}"
           # 官网其他提交（人工改页面等）可能先落：rebase 防推送被拒
           git pull --rebase origin main
