@@ -9,44 +9,91 @@ on:
       dmg_url:
         description: "Public DMG download URL"
         required: true
+      version:
+        description: "CFBundleShortVersionString (e.g. 1.5.5)"
+        required: true
+      build:
+        description: "CFBundleVersion (e.g. 26)"
+        required: true
 
 permissions:
   contents: write
 
 jobs:
   sign:
-    runs-on: macos-latest
+    # ubuntu 即可：Sparkle 的 EdDSA 签名就是 ed25519，Python 可算，
+    # 不再依赖经常抢不到的 macOS runner
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Generate signed appcast entry
         env:
           SPARKLE_ED_KEY: ${{ secrets.SPARKLE_ED_KEY }}
+          SUPUBLIC_ED_KEY: "IcjnCBmzFKeYDrm/wMcNGwAVNxxUudkXsYRxueI9dtQ="
+          DMG_URL: ${{ inputs.dmg_url }}
+          VERSION: ${{ inputs.version }}
+          BUILD: ${{ inputs.build }}
         run: |
           set -e
-          tag="${{ inputs.tag }}"
-          curl -sL -o /tmp/sparkle-tools.tar.xz \
-            "https://github.com/sparkle-project/Sparkle/releases/download/2.10.1/Sparkle-2.10.1.tar.xz"
-          mkdir -p /tmp/sparkle-tools && tar xf /tmp/sparkle-tools.tar.xz -C /tmp/sparkle-tools
-          echo "$SPARKLE_ED_KEY" | base64 -d > /tmp/private.key
+          sudo apt-get update -qq && sudo apt-get install -y -qq python3-nacl >/dev/null
           mkdir -p build
-          curl -sL -o "build/LiveCaption-GUI-${tag#v}.dmg" "${{ inputs.dmg_url }}"
-          cp docs/appcast.xml build/appcast.xml
+          curl -fsSL -o "build/LiveCaption-GUI-${{ inputs.version }}.dmg" "$DMG_URL"
+
           # enclosure 指向本站：国内访问 github.com 不稳定，而本站经 Cloudflare
-          # 已实测可达；文件名带版本号避免 CDN 缓存旧版；签名只校验文件内容，
-          # 与下载宿主无关
-          /tmp/sparkle-tools/bin/generate_appcast \
-            --ed-key-file /tmp/private.key \
-            --download-url-prefix "https://livecaption-gui.app/dl/" \
-            build
-          rm /tmp/private.key
-          cp build/appcast.xml docs/appcast.xml
+          # 已实测可达；文件名带版本号避免 CDN 缓存旧版
+          python3 << 'EOF'
+          import base64, email.utils, os, re
+          from pathlib import Path
+          import nacl.signing
+
+          version, build = os.environ["VERSION"], os.environ["BUILD"]
+          dmg_path = f"build/LiveCaption-GUI-{version}.dmg"
+          pub_b64 = os.environ["SUPUBLIC_ED_KEY"]
+
+          # Sparkle 私钥文件 = base64(64 字节) = seed(32) || 公钥(32)；
+          # 推导公钥必须与 app 内置公钥一致，否则拒绝签名
+          key = base64.b64decode(os.environ["SPARKLE_ED_KEY"])
+          assert len(key) == 64, f"私钥长度异常: {len(key)}"
+          sk = nacl.signing.SigningKey(key[:32])
+          assert sk.verify_key.encode() == base64.b64decode(pub_b64), "私钥与 SUPublicEDKey 不匹配"
+
+          data = Path(dmg_path).read_bytes()
+          sig = base64.b64encode(sk.sign(data).signature).decode()
+
+          item = f"""        <item>
+            <title>{version}</title>
+            <pubDate>{email.utils.formatdate(usegmt=False)}</pubDate>
+            <sparkle:version>{build}</sparkle:version>
+            <sparkle:shortVersionString>{version}</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://livecaption-gui.app/dl/LiveCaption-GUI-{version}.dmg" length="{len(data)}" type="application/octet-stream" sparkle:edSignature="{sig}"/>
+        </item>
+"""
+          path = Path("docs/appcast.xml")
+          xml = path.read_text()
+          # 新条目插到 channel 开头；重签同一版本时先移除旧条目（幂等）
+          block_re = re.compile(r" {8}<item>\n.*?\n {8}</item>\n", re.DOTALL)
+          blocks = block_re.findall(xml)
+          kept = [b for b in blocks if f"LiveCaption-GUI-{version}.dmg" not in b]
+          assert len(kept) >= len(blocks) - 1, "条目匹配异常"
+          head = block_re.sub("", xml)
+          marker = "    <channel>\n"
+          assert marker in head, "appcast 结构异常：找不到 <channel>"
+          path.write_text(head.replace(marker, marker + item + "".join(kept)))
+          # 自检：新条目的签名必须能用公钥验过
+          vk = nacl.signing.VerifyKey(base64.b64decode(pub_b64))
+          vk.verify(data, base64.b64decode(sig))
+          print(f"appcast 已写入 {version} 条目（签名自检通过）")
+          EOF
+
           # DMG 落到本站供 Sparkle 下载（约 3MB/版，仓库可承受）
           mkdir -p docs/dl
-          cp "build/LiveCaption-GUI-${tag#v}.dmg" docs/dl/
+          cp "build/LiveCaption-GUI-${{ inputs.version }}.dmg" docs/dl/
           git config user.name "HansRen1024"
           git config user.email "HansRen1024@users.noreply.github.com"
           git add docs/appcast.xml docs/dl
-          git commit -m "Sparkle appcast for ${tag}"
+          git diff --cached --quiet || git commit -m "Sparkle appcast for ${{ inputs.tag }}"
           # 官网其他提交（人工改页面等）可能先落：rebase 防推送被拒
           git pull --rebase origin main
           git push
