@@ -53,9 +53,16 @@ jobs:
           # Sparkle 私钥文件 = base64(64 字节) = seed(32) || 公钥(32)；
           # 推导公钥必须与 app 内置公钥一致，否则拒绝签名
           key = base64.b64decode(os.environ["SPARKLE_ED_KEY"])
-          assert len(key) == 64, f"私钥长度异常: {len(key)}"
-          sk = nacl.signing.SigningKey(key[:32])
-          assert sk.verify_key.encode() == base64.b64decode(pub_b64), "私钥与 SUPublicEDKey 不匹配"
+          # Sparkle 私钥文件的字节布局随版本而异（裸 seed||pub / DER 包装…），
+          # 不猜格式：滑动窗口找能推导出 SUPublicEDKey 的 32 字节 seed
+          pub = base64.b64decode(pub_b64)
+          sk = None
+          for i in range(len(key) - 31):
+              cand = nacl.signing.SigningKey(key[i:i + 32])
+              if cand.verify_key.encode() == pub:
+                  sk = cand
+                  break
+          assert sk is not None, "私钥材料中找不到与 SUPublicEDKey 匹配的 ed25519 seed"
 
           data = Path(dmg_path).read_bytes()
           sig = base64.b64encode(sk.sign(data).signature).decode()
