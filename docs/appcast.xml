@@ -2,6 +2,15 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <item>
+            <title>1.5.4</title>
+            <pubDate>Mon, 14 Dec 2026 11:22:18 +0000</pubDate>
+            <sparkle:version>25</sparkle:version>
+            <sparkle:shortVersionString>1.5.4</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://livecaption-gui.app/dl/LiveCaption-GUI-1.5.4.dmg" length="3248709" type="application/octet-stream" sparkle:edSignature="4nd33ZJaW1joi58GjT9UcovDi3WK/zmcCc3VoiBZxpRdJ2fwDsBTEDMvboo2yyUiWYGDgsaro//bnsa2uwKVAg=="/>
+        </item>
+        <item>
             <title>1.5.3</title>
             <pubDate>Mon, 14 Dec 2026 09:56:11 +0000</pubDate>
             <sparkle:version>24</sparkle:version>
@@ -18,15 +27,6 @@
             <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
             <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
             <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.5.2/LiveCaption-GUI-1.5.2.dmg" length="3280645" type="application/octet-stream" sparkle:edSignature="207IySoifmuqI8knSEkD1ygLa/eS1q7cBqekGNZ2Eod65uABGUNBUWHtGvGTRCv10oVzgO3rv9B0umE3OL5rBg=="/>
-        </item>
-        <item>
-            <title>1.5.1</title>
-            <pubDate>Sun, 13 Dec 2026 16:42:49 +0000</pubDate>
-            <sparkle:version>22</sparkle:version>
-            <sparkle:shortVersionString>1.5.1</sparkle:shortVersionString>
-            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
-            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
-            <enclosure url="https://github.com/LiveCaption-GUI/livecaption-gui-release/releases/download/v1.5.1/LiveCaption-GUI-1.5.1.dmg" length="3276299" type="application/octet-stream" sparkle:edSignature="+HIqIURTWiewLR4B/3ixHcHFjo9oDsPSPpfbwxdv1eBPOx3t9CvohSlihWl1AV3wHir3LVgFVI5aXJei/9NNDg=="/>
         </item>
         <title>LiveCaption GUI</title>
     </channel>
