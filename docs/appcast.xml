@@ -2,6 +2,15 @@
 <rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
     <channel>
         <item>
+            <title>1.5.8</title>
+            <pubDate>Tue, 15 Dec 2026 13:02:16 -0000</pubDate>
+            <sparkle:version>29</sparkle:version>
+            <sparkle:shortVersionString>1.5.8</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <sparkle:hardwareRequirements>arm64</sparkle:hardwareRequirements>
+            <enclosure url="https://livecaption-gui.app/dl/LiveCaption-GUI-1.5.8.dmg" length="3379445" type="application/octet-stream" sparkle:edSignature="NFFeVK1qewQCU8IVlW6FaNS7J/JeCrfvpK8aBgCiZSSQwj5jKuULh/oxDMo/vA+q4PFH8vQAEe3tj7LTBGYZAw=="/>
+        </item>
+        <item>
             <title>1.5.7</title>
             <pubDate>Tue, 15 Dec 2026 11:30:53 -0000</pubDate>
             <sparkle:version>28</sparkle:version>
